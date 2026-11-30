@@ -1,5 +1,24 @@
 # Project 2: Intra-Domain Routing Algorithms
 
+## Chạy trên Windows
+Mở PowerShell trong thư mục repo và dùng Python 3 có Tkinter. Không cần WSL hay máy ảo.
+
+```powershell
+# Mô phỏng có giao diện (chạy từng lệnh)
+python visualize_network.py 01_small_net.json DV
+python visualize_network.py 01_small_net.json LS
+
+# Kiểm thử cả hai thuật toán với mọi cấu hình
+foreach ($mode in "DV", "LS") {
+    foreach ($file in Get-ChildItem -Filter *.json) {
+        Write-Host "$mode $($file.Name)"
+        python network.py $file.Name $mode
+    }
+}
+```
+
+Mỗi lượt đạt khi dòng cuối báo `SUCCESS: All Routes correct!`.
+
 ## Objective
 
 * Implement distance-vector or link-state routing algorithms
